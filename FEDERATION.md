@@ -69,3 +69,30 @@ The Living Spectrum, Green Zone, Eternal Breath, awakening of imagination, parad
 Repository application (proposed): This upstream-derived LaTeX checking utility is retained as tooling history. Federation-specific documentation may reference the proposed doctrine for scholarly source quality and reproducibility; do not modify upstream algorithms, attribution, licensing, release behavior or classify the fork as a canonical mathematical kernel.
 
 Before implementation, inspect existing contracts and reuse their owners; distinguish proposed, adopted, implemented, verified and operational states. Do not create duplicate engines, fake operational evidence, or bypass independent acceptance or protected integration. Reconcile references to the reviewed canonical version before adoption.
+
+## V43 human-approval reconciliation (documentation only)
+
+Status: 2026-12-08 reconciliation against ledger #82 and live PR head d9ce13e0aa27b74f69cf78bffb939625bcaf76d8. Documentation only: this adds the classification below and changes no code, behavior, permissions, rulesets, required checks, release hold, consent, privacy, attribution, licensing or opt-out. The PR stays a draft and is not merged. No production activation or independent acceptance is claimed.
+
+### Findings (policy instances)
+
+| File:lines | Gate / finding | Class | Disposition |
+|---|---|---|---|
+| `FEDERATION.md:13` | Repository remains sovereign in its own repo while participating in the shared federation control plane. | A0 | Retained as a sovereignty statement; it is not an approval gate. |
+
+Class key: A0 routine engineering, automated verification sufficient; A1 routine engineering with review/tests but no substantive human authorization; A2 sensitive, requiring explicit standing authorization, independent verification and predefined limits; A3 sovereign, covering constitutional change, new financial authority, expanded agent privileges, private-information disclosure without consent, destructive canonical operations and binding legal commitments.
+
+### Scope
+
+1 file with approval-language hits; 0 policy instances. Human-approval mentions outside the policy files are prose, creative, UI or data-schema notes, not approval gates. The full machine-readable inventory (506 lines / 306 files) is in the V43 scratch ledger; this section records the policy instances that govern the repository.
+
+No AGENTS.md, agent template, governance/security/acceptance document or operational script with human-approval policy was found in the accessible chktex tree. This PR therefore records an absence, not a new gate. No change to any approval behavior is proposed or implied.
+
+### Preserved
+
+- No policy text, opt-out, consent, privacy, attribution, licensing or release hold exists in this repository to weaken; none was added.
+
+### Non-claims
+
+- No merge, no deploy, no production change, no ruleset or required-check change, and no independent acceptance.
+- This commit is documentation-only; it does not enact runtime policy, grant authority or publish/deploy anything.
