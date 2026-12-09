@@ -90,7 +90,7 @@ No AGENTS.md, agent template, governance/security/acceptance document or operati
 
 ### Preserved
 
-- No policy text, opt-out, consent, privacy, attribution, licensing or release hold exists in this repository to weaken; none was added.
+- No new human-approval policy was identified by this review. Existing upstream copyright, attribution and licensing (including `COPYING`), Federation sovereignty and any applicable consent, privacy, opt-out or release obligations are preserved. This proposal changes none of them. The mirror retains its existing `master` default branch; canonical integration follows that protected default without modifying upstream.
 
 ### Non-claims
 
