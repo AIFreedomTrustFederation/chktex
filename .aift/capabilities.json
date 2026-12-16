@@ -1,6 +1,6 @@
 {
   "repo": "chktex",
-  "path": "/data/data/com.termux/files/home/AIFT/chktex",
+  "path": "${AIFT_WORKSPACE}/chktex",
   "capabilities": [
     {
       "name": "status",

@@ -3,21 +3,91 @@
   "name": "chktex",
   "layer": "federated",
   "role": "federated repository participating in the AIFT operating system",
-  "workspacePath": "/data/data/com.termux/files/home/AIFT/chktex",
+  "workspacePath": "${AIFT_WORKSPACE}/chktex",
   "federation": {
     "workspace": "AIFT",
-    "controlPlane": "/data/data/com.termux/files/home/AIFT/aift-os.sh",
-    "manifest": "/data/data/com.termux/files/home/AIFT/manifests/workspace.json"
+    "controlPlane": "${AIFT_WORKSPACE}/aift-os.sh",
+    "manifest": "${AIFT_WORKSPACE}/manifests/workspace.json",
+    "workspaceDefault": "$HOME/AIFT"
   },
   "commands": {
     "status": "git status --short",
     "pull": "git pull --ff-only",
-    "verify": "git status --short"
+    "verify": "python3 -B -m unittest discover -s tests && sh tests/acceptance.sh"
   },
   "standards": {
     "localFirst": true,
     "inspectable": true,
     "sovereignByDefault": true,
     "aiBehindProviderInterfaces": true
+  },
+  "module": {
+    "id": "federation:module:aift.chktex",
+    "kind": "upstream-tool",
+    "revision": {
+      "binding": "exact-git-head",
+      "recordedBy": "AIFT-OS registry observed_head; acceptance receipts name the exact head they tested"
+    },
+    "provides": [
+      "federation:capability:aift.chktex.latex-lint"
+    ],
+    "requires": [],
+    "dependencies": {
+      "native": [],
+      "external": []
+    },
+    "lifecycle": {
+      "build": "sh autogen.sh && ./configure && make",
+      "test": "make check",
+      "verify": "python3 -B -m unittest discover -s tests && sh tests/acceptance.sh"
+    },
+    "resources": {
+      "runtimes": [
+        {
+          "name": "autoconf"
+        },
+        {
+          "name": "automake"
+        },
+        {
+          "name": "cc"
+        },
+        {
+          "name": "make"
+        },
+        {
+          "name": "python3",
+          "version": ">=3.11"
+        }
+      ],
+      "network": "none",
+      "secrets": [],
+      "permissions": []
+    },
+    "offline": {
+      "operable": "full",
+      "detail": "Pure C build with system autotools."
+    },
+    "recovery": {
+      "source": "Re-clone the default branch from GitHub or any federation git mirror; all source is in git.",
+      "verifyAfterRestore": "lifecycle.verify"
+    },
+    "acceptance": {
+      "gates": [
+        {
+          "id": "verify",
+          "command": "lifecycle.verify",
+          "kind": "executable"
+        }
+      ],
+      "ledger": "AIFT-OS:registry/acceptance-baseline.json",
+      "classification": [
+        "verified",
+        "partial",
+        "failed",
+        "unverified"
+      ]
+    },
+    "visibility": "public"
   }
 }

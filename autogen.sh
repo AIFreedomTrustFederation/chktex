@@ -33,7 +33,13 @@ fi
 # We do not really need automake, but want to install programs like install-sh.
 echo "Installing some useful programs..."
 if ( $AUTOMAKE --version ) < /dev/null > /dev/null 2>&1; then
-	$AUTOMAKE 2>/dev/null
+	# ChkTeX has no Makefile.am, so automake always exits non-zero after
+	# copying its helpers. Fail closed on the helper we need, not its status.
+	$AUTOMAKE 2>/dev/null || true
+	if [ ! -f install-sh ]; then
+		echo "automake did not install install-sh -- aborting"
+		exit 1
+	fi
 else
 	echo "automake not found -- aborting"
 	exit 1
